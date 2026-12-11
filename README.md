@@ -2,7 +2,66 @@
 
 Sistema de gestión de flota y órdenes de servicio (fleet service management).
 
+## ¿Qué problema de negocio queremos resolver?
+FloatOps busca resolver problemas asociados a la gestión y organización de los diferentes procesos asociados a las actividades
+relacionadas con el mantenimiento, reparación, etc de vehículos. Es una solución orientada a pequeños y grandes talleres de
+mantenimiento y reparación de flotas de cualqueir tipi de vehículos.
+
+## ¿Quiénes son los actores del sistema?
+Los actores involucrados en el sistema son los siguientes:
+
+### Actores
+| Actor | Acción |
+|-------|--------|
+| Administrador | Gestiona usuarios, roles y configuración |
+| Cliente | Solicita servicios y consulta el estado de sus ordenes |
+| Recepcionista o asesor | Registra vehículos y crea ordenes de trabajo |
+| Técnico | Ejecuta reparaciones y actualiza el avance de las ordenes |
+| Supervisor | Revisa trabajos, aprueba cotizaciones y controla la operación |
+
+### Sistemas externos
+| Actor | Descripción |
+|-------|-------------|
+| API Rest | Interfaz que permite la gestión de la información que la solución utilizará |
+| Base de datos | Sistema de almacenamiento para la información que la solución utilizará |
+| Keycloack | Sistema de autenticación y roles, que agrega una capa de seguridad y restricciones a la usuarios e información que la solución utilizará |
+| MinIO / S3 | Sistema de almacenamiento enfocado a registros fotográficos procesados por la solución durante su funcionamiento |
+
+## ¿Qué funcionalidades debería tener el MVP?
+Las funciones que debería contemplar el MVP son las siguientes:
+1. Creación, actualización y eliminación de usuarios en la solución.
+2. Creación, actualización y eliminación de roles y permisos aplicados a los diferentes usuarios por medio de Keycloack.
+3. Creación, actualización y eliminación de ordenes de trabajo.
+4. Creación, actualización y eliminación de vehículos en la solución.
+5. Consultar y actualizar el estado de una orden de trabajo.
+6. Registrar, actualizar y eliminar respuestos en una orden de trabajo.
+7. Registrar, actualizar y eliminar el diagnostico y trabajos requeridos.
+8. Asignar y actualizar un técnico en una orden de trabajo.
+
+## ¿Cuáles son las reglas de negocio indispensables?
+Las reglas de negocio para la solución son las siguientes:
+1. Todo usuario creado en la solución debe tener un rol y sus respectivos permisos asociados por medio de Keycloack.
+2. Toda orden de trabajo debe tener asociado un vehículo y un técnico de reparación.
+3. Todo vehículo debe tener asociado un cliente.
+4. La orden de trabajo puede crearse sin tener un técnico asignado, pero no puedo iniciar sin uno.
+5. 
+
+## ¿Qué situaciones excepcionales debemos contemplar?
+| Situación | Resultado esperado |
+|-----------|--------------------|
+| Vehículo inexistente | La solución no debería permitir que se genere o exista una orden de trabajo asociada a un vehículo inexistente |
+| Técnico inactivo | La solución no debería permitir que un técnico inactivo sea parte de una orden de trabajo que este abierta o no finalizada |
+| Orden duplicada | La solución no debería permitir la existencia de ordenes duplicadas bajo el mismo concepto de reparación, fecha, etc |
+| Cancelación | Si se realiza la cancelación de una orden de trabajo que ya estaba en curso el administrador o el supervisor deben cerrar la orden de trabajo |
+| Falta de aprobación | La solución no puede iniciar una orden de trabajo sin la aprobación del cliente y el supervisor |
+| Error de almacenamiento | La solución debe notificar el error |
+| Pérdida de conexión | La solución debe ser capaz de almacenar información localmente hasta tener conexión nuevamente |
+| Operacions simultáneas | La solución debe bloquear la orden de trabajo mientras un usuario este intentando modificar la |
+| Usuarios sin permisos | La solución no debe permitir que ningún usuarios sin permisos consulte la información |
+
 > Este documento consolida las decisiones de análisis y diseño tomadas hasta ahora a partir de los wireframes (`Fleet Service Dashboard Wireframes.pptx`). Se actualizará a medida que avance el proyecto.
+
+---
 
 ## Estado del documento
 
